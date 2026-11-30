@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### New Features
+
+- **Moon transit** (`sensor.py`, `weather.py`, [#84](https://github.com/mawinkler/astroweather/issues/84)): Two new sensors, *Moon Next Transit* (when the Moon next reaches its highest point in the sky, its meridian transit) and *Moon Transit Altitude* (its altitude at that moment, in degrees). The altitude tells you whether the Moon will clear buildings or trees around you; it is negative if the Moon stays below the horizon. Both values are also available as `moon_next_transit` and `moon_transit_altitude` attributes of the weather entity. Requires pyastroweatherio 0.81.0.
+
 ## [0.82.1](https://github.com/mawinkler/astroweather/compare/v0.82.0...v0.82.1) (2026-11-30)
 
 ### Bug Fixes
