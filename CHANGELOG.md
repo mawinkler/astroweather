@@ -4,6 +4,7 @@
 
 ### Bug Fixes
 
+- **Deprecated `CONN_CLASS_LOCAL_POLL` removed** (`config_flow.py`, [#86](https://github.com/mawinkler/astroweather/issues/86)): Home Assistant 2026.11 warns about this constant, which will be removed in 2027.5. The config flow no longer sets a connection class; Home Assistant takes it from `iot_class` in `manifest.json` (`cloud_polling`).
 - **"Seeing" translations** (`translations/fr.json`, `it.json`, `pl.json`, `sk.json`): The seeing weight in the setup and options flow was translated as the verb "to see" (Italian, Polish) or as visibility (French, Slovak). It now uses the astronomical term "seeing" like the German translation.
 
 ## [0.82.0](https://github.com/mawinkler/astroweather/compare/v0.81.0...v0.82.0) (2026-10-26)
