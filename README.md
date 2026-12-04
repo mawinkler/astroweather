@@ -1,6 +1,6 @@
 # AstroWeather<!-- omit in toc -->
 
-![GitHub release](https://img.shields.io/badge/Release-v0.83.0-blue)
+![GitHub release](https://img.shields.io/badge/Release-v0.84.0-blue)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/custom-components/hacs)
 ![hacs installs](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=Installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.astroweather.total)
 
@@ -29,6 +29,8 @@ There is also a custom weather card available [here](https://github.com/mawinkle
   - [HACS installation](#hacs-installation)
   - [Manual Installation](#manual-installation)
   - [Configuration](#configuration)
+  - [Refreshing manually](#refreshing-manually)
+  - [Imaging window and dew risk](#imaging-window-and-dew-risk)
   - [Lovelace](#lovelace)
 - [UpTonight (optional)](#uptonight-optional)
 
@@ -79,6 +81,7 @@ During installation you will have the option to:
 - set the timezone
 - set the interval for updating forecast data
 - set the weightings for for the condition calculation
+- set the minimum condition for the imaging window (default 60 %, see [Imaging window and dew risk](#imaging-window-and-dew-risk))
 - (optional) set the path pointing to your `/conf/www`-directory. Required only for UpTonight (see below)
 - (optional) enable one of the supported Open-Meteo services.
 
@@ -104,6 +107,45 @@ automation:
               target:
                 entity_id: "{{ repeat.item }}"
             - delay: "00:00:20"
+```
+
+### Imaging window and dew risk
+
+AstroWeather plans the coming night for you, so automations get a start time instead of you reading the chart.
+
+**Imaging window**: the longest stretch of the coming astronomical night (from now on, if it is already dark) in which the condition stays at or above the *Minimum condition for the imaging window*. The window starts and ends at astronomical dusk and dawn at the latest. The condition already includes the Moon and dew penalties, so a bright Moon high in the sky shortens the window by itself.
+
+| Entity | Meaning |
+| --- | --- |
+| `sensor.<name>_imaging_window_start` / `_end` | Start and end of the window, unknown if the night has none |
+| `sensor.<name>_imaging_window_duration` | Length of the window in hours |
+| `sensor.<name>_imaging_window_condition` | Average condition in the window in % |
+| `binary_sensor.<name>_imaging_window_active` | On while the window is running |
+
+**Dew risk**: dew forms when the temperature drops close to the dew point.
+
+| Entity | Meaning |
+| --- | --- |
+| `sensor.<name>_dew_point_spread` | Temperature minus dew point in °C |
+| `binary_sensor.<name>_dew_risk` | On while the spread is below 3 °C |
+| `sensor.<name>_dew_risk_from` | When the spread first drops below 3 °C during the coming night, unknown if it does not |
+
+> Telescope optics and camera windows radiate heat to the clear sky and become 1–3 °C colder than the air. Dew forms on them earlier than the spread suggests, so switch your dew heaters on with some margin.
+
+Example: cool the camera one hour before the window starts.
+
+```yaml
+automation:
+  - alias: Cool camera before the imaging window
+    triggers:
+      - trigger: time
+        at:
+          entity_id: sensor.astroweather_backyard_imaging_window_start
+          offset: "-01:00:00"
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.camera_cooler
 ```
 
 ### Lovelace

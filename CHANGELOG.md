@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.84.0](https://github.com/mawinkler/astroweather/compare/v0.83.0...v0.84.0) (2026-12-05)
+
+### New Features
+
+- **Imaging window** (`sensor.py`, `binary_sensor.py`, `weather.py`, `config_flow.py`): AstroWeather now finds the best period of the coming night for imaging: the longest stretch of astronomical darkness in which the condition stays at or above a threshold. New sensors *Imaging Window Start*, *Imaging Window End*, *Imaging Window Duration* (hours) and *Imaging Window Condition* (average condition in the window), and a binary sensor *Imaging Window Active*. The sensors are unknown if the night has no such stretch. The threshold is a new option in the calculation step of the setup and options flow, *Minimum condition for the imaging window (%)*, default 60. Use the start time in automations, e.g. to cool the camera or open the roof.
+- **Dew risk** (`sensor.py`, `binary_sensor.py`, `weather.py`): New sensors *Dew Point Spread* (temperature minus dew point, in °C) and *Dew Risk From* (when the spread first drops below 3 °C during the coming night), and a binary sensor *Dew Risk* that is on while the spread is below 3 °C. Use them to switch dew heaters on in time.
+- **Weather entity attributes** (`weather.py`): `imaging_window_start`, `imaging_window_end`, `imaging_window_condition` and `dew_risk_from`, used by the AstroWeather card 0.85.0.
+
+### Other Changes
+
+- **HACS installs from a release asset** (`hacs.json`, `.github/workflows/release.yaml`): Each release now has an `astroweather.zip` attached, which HACS downloads instead of the repository. This lets GitHub count the downloads.
+- Requires pyastroweatherio 0.82.0.
+
 ## [0.83.0](https://github.com/mawinkler/astroweather/compare/v0.82.1...v0.83.0) (2026-11-30)
 
 ### New Features
