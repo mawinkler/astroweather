@@ -8,6 +8,8 @@
 
 ### Improvements
 
+- **Translated entity names** (`sensor.py`, `binary_sensor.py`, `weather.py`, `strings.json`, `translations/`, [#92](https://github.com/mawinkler/astroweather/issues/92), [#95](https://github.com/mawinkler/astroweather/pull/95), thanks @the-cyberspace): The names of all sensors and binary sensors now follow the Home Assistant language, e.g. "AstroWeather Home Bewölkung" instead of "Astroweather Home Cloud Cover", in all eight languages. The weather entity carries the device name. Entity IDs do not change, and names you changed yourself stay as they are. Because the names now start with the device name, "Astroweather" is spelled "AstroWeather" in them. Automations and templates that compare against a friendly name need to be updated.
+- **Refresh action translated** (`translations/`): The `astroweather.refresh` action was translated only into Arabic and Dutch so far; it now has German, French, Italian, Polish and Slovak texts as well.
 - **Arabic and Dutch translations** (`translations/ar.json`, `nl.json`): The setup and options flow, the GFS supplementary data sensor, the deep sky forecast descriptions and the refresh action are now available in Arabic ([#90](https://github.com/mawinkler/astroweather/pull/90), thanks @A-AL-ANAZI) and Dutch ([#91](https://github.com/mawinkler/astroweather/pull/91), thanks @the-cyberspace).
 
 ## [0.84.0](https://github.com/mawinkler/astroweather/compare/v0.83.0...v0.84.0) (2026-12-05)

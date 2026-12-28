@@ -74,17 +74,201 @@
     }
   },
   "entity": {
-    "binary_sensor": {
-      "gfs_supplementary_data": {
-        "name": "بيانات GFS الإضافية",
-        "state": {
-          "on": "نشطة",
-          "off": "تقديرية"
-        }
-      }
-    },
     "sensor": {
+      "forecast_length": {
+        "name": "مدة التوقعات"
+      },
+      "location_name": {
+        "name": "اسم الموقع"
+      },
+      "latitude": {
+        "name": "خط العرض"
+      },
+      "longitude": {
+        "name": "خط الطول"
+      },
+      "elevation": {
+        "name": "الارتفاع"
+      },
+      "time_shift": {
+        "name": "فرق التوقيت"
+      },
+      "forecast_time": {
+        "name": "الطابع الزمني"
+      },
+      "cloudcover_percentage": {
+        "name": "الغطاء السحابي"
+      },
+      "cloudless_percentage": {
+        "name": "صفاء السماء"
+      },
+      "cloud_area_fraction_percentage": {
+        "name": "مساحة السحب"
+      },
+      "cloud_area_fraction_high_percentage": {
+        "name": "مساحة السحب العالية"
+      },
+      "cloud_area_fraction_medium_percentage": {
+        "name": "مساحة السحب المتوسطة"
+      },
+      "cloud_area_fraction_low_percentage": {
+        "name": "مساحة السحب المنخفضة"
+      },
+      "fog_area_fraction_percentage": {
+        "name": "مساحة الضباب"
+      },
+      "fog2m_area_fraction_percentage": {
+        "name": "مساحة الضباب عند 2 م"
+      },
+      "seeing_percentage": {
+        "name": "نسبة استقرار الرؤية (Seeing)"
+      },
+      "seeing": {
+        "name": "استقرار الرؤية (Seeing)"
+      },
+      "transparency_percentage": {
+        "name": "الشفافية"
+      },
+      "transparency_plain": {
+        "name": "الشفافية (نص)"
+      },
+      "lifted_index": {
+        "name": "مؤشر الرفع (LI)"
+      },
+      "lifted_index_plain": {
+        "name": "مؤشر الرفع (LI) (نص)"
+      },
+      "rh2m": {
+        "name": "الرطوبة النسبية عند 2 م"
+      },
+      "calm_percentage": {
+        "name": "هدوء الرياح"
+      },
+      "wind10m_direction": {
+        "name": "اتجاه الرياح عند 10 م"
+      },
+      "wind10m_speed": {
+        "name": "سرعة الرياح عند 10 م"
+      },
+      "temp2m": {
+        "name": "درجة الحرارة عند 2 م"
+      },
+      "dewpoint2m": {
+        "name": "نقطة الندى عند 2 م"
+      },
+      "precipitation_amount": {
+        "name": "كمية الهطول"
+      },
+      "condition_percentage": {
+        "name": "الظروف"
+      },
+      "sun_altitude": {
+        "name": "ارتفاع الشمس"
+      },
+      "sun_azimuth": {
+        "name": "سمت الشمس"
+      },
+      "sun_next_setting": {
+        "name": "الغروب التالي للشمس"
+      },
+      "sun_next_setting_nautical": {
+        "name": "الغروب البحري التالي للشمس"
+      },
+      "sun_next_setting_astro": {
+        "name": "الغروب الفلكي التالي للشمس"
+      },
+      "sun_next_rising": {
+        "name": "الشروق التالي للشمس"
+      },
+      "sun_next_rising_nautical": {
+        "name": "الشروق البحري التالي للشمس"
+      },
+      "sun_next_rising_astro": {
+        "name": "الشروق الفلكي التالي للشمس"
+      },
+      "sun_constellation": {
+        "name": "كوكبة الشمس"
+      },
+      "moon_next_rising": {
+        "name": "الشروق التالي للقمر"
+      },
+      "moon_next_setting": {
+        "name": "الغروب التالي للقمر"
+      },
+      "moon_next_transit": {
+        "name": "عبور الزوال التالي للقمر"
+      },
+      "moon_transit_altitude": {
+        "name": "ارتفاع القمر عند العبور"
+      },
+      "moon_phase": {
+        "name": "طور القمر"
+      },
+      "moon_icon": {
+        "name": "أيقونة القمر"
+      },
+      "moon_next_new_moon": {
+        "name": "المحاق التالي"
+      },
+      "moon_next_full_moon": {
+        "name": "البدر التالي"
+      },
+      "moon_altitude": {
+        "name": "ارتفاع القمر"
+      },
+      "moon_azimuth": {
+        "name": "سمت القمر"
+      },
+      "moon_distance_km": {
+        "name": "بعد القمر"
+      },
+      "moon_relative_distance": {
+        "name": "البعد النسبي للقمر"
+      },
+      "moon_angular_size": {
+        "name": "الحجم الزاوي للقمر"
+      },
+      "moon_relative_size": {
+        "name": "الحجم النسبي للقمر"
+      },
+      "moon_constellation": {
+        "name": "كوكبة القمر"
+      },
+      "moon_next_dark_night": {
+        "name": "الليلة المظلمة التالية"
+      },
+      "imaging_window_start": {
+        "name": "بداية نافذة التصوير"
+      },
+      "imaging_window_end": {
+        "name": "نهاية نافذة التصوير"
+      },
+      "imaging_window_duration": {
+        "name": "مدة نافذة التصوير"
+      },
+      "imaging_window_condition": {
+        "name": "ظروف نافذة التصوير"
+      },
+      "dew_spread": {
+        "name": "الفرق بين الحرارة ونقطة الندى"
+      },
+      "dew_risk_from": {
+        "name": "خطر الندى ابتداءً من"
+      },
+      "night_duration_astronomical": {
+        "name": "مدة الليل الفلكي"
+      },
+      "deep_sky_darkness": {
+        "name": "ظلام السماء العميقة"
+      },
+      "deepsky_forecast_today": {
+        "name": "توقعات السماء العميقة اليوم"
+      },
+      "deepsky_forecast_today_plain": {
+        "name": "توقعات السماء العميقة اليوم (نص)"
+      },
       "deepsky_forecast_today_desc": {
+        "name": "وصف توقعات السماء العميقة اليوم",
         "state": {
           "clearsky": "سماء صافية",
           "fair": "صحو",
@@ -129,7 +313,14 @@
           "heavysnowandthunder": "ثلج كثيف مع رعد"
         }
       },
+      "deepsky_forecast_tomorrow": {
+        "name": "توقعات السماء العميقة غدًا"
+      },
+      "deepsky_forecast_tomorrow_plain": {
+        "name": "توقعات السماء العميقة غدًا (نص)"
+      },
       "deepsky_forecast_tomorrow_desc": {
+        "name": "وصف توقعات السماء العميقة غدًا",
         "state": {
           "clearsky": "سماء صافية",
           "fair": "صحو",
@@ -172,6 +363,39 @@
           "lightsnowandthunder": "ثلج خفيف مع رعد",
           "snowandthunder": "ثلج مع رعد",
           "heavysnowandthunder": "ثلج كثيف مع رعد"
+        }
+      },
+      "uptonight": {
+        "name": "Uptonight"
+      }
+    },
+    "binary_sensor": {
+      "deep_sky_view": {
+        "name": "رؤية السماء العميقة"
+      },
+      "deep_sky_darkness_moon_rises": {
+        "name": "يشرق القمر أثناء الظلام"
+      },
+      "deep_sky_darkness_moon_sets": {
+        "name": "يغرب القمر أثناء الظلام"
+      },
+      "deep_sky_darkness_moon_always_up": {
+        "name": "القمر فوق الأفق طوال الظلام"
+      },
+      "deep_sky_darkness_moon_always_down": {
+        "name": "القمر تحت الأفق طوال الظلام"
+      },
+      "imaging_window_active": {
+        "name": "نافذة التصوير نشطة"
+      },
+      "dew_risk": {
+        "name": "خطر الندى"
+      },
+      "gfs_supplementary_data": {
+        "name": "بيانات GFS الإضافية",
+        "state": {
+          "on": "نشطة",
+          "off": "تقديرية"
         }
       }
     }
