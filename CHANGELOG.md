@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Bug Fixes
+
+- **No entities after a failed first fetch** (`__init__.py`, [#93](https://github.com/mawinkler/astroweather/issues/93), thanks @the-cyberspace for the analysis): If the weather data could not be retrieved when Home Assistant started, AstroWeather was loaded without any entities, and they stayed unavailable until the entry was reloaded by hand ([#77](https://github.com/mawinkler/astroweather/issues/77), [#78](https://github.com/mawinkler/astroweather/issues/78)). An empty result from pyastroweatherio now counts as a failed update: Home Assistant retries the setup by itself, and a later failed refresh keeps the previous data and marks the entities unavailable until the next successful one.
+
 ### Improvements
 
 - **Arabic and Dutch translations** (`translations/ar.json`, `nl.json`): The setup and options flow, the GFS supplementary data sensor, the deep sky forecast descriptions and the refresh action are now available in Arabic ([#90](https://github.com/mawinkler/astroweather/pull/90), thanks @A-AL-ANAZI) and Dutch ([#91](https://github.com/mawinkler/astroweather/pull/91), thanks @the-cyberspace).
