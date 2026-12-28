@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Improvements
+
+- **Arabic and Dutch translations** (`translations/ar.json`, `nl.json`): The setup and options flow, the GFS supplementary data sensor, the deep sky forecast descriptions and the refresh action are now available in Arabic ([#90](https://github.com/mawinkler/astroweather/pull/90), thanks @A-AL-ANAZI) and Dutch ([#91](https://github.com/mawinkler/astroweather/pull/91), thanks @the-cyberspace).
+
 ## [0.84.0](https://github.com/mawinkler/astroweather/compare/v0.83.0...v0.84.0) (2026-12-05)
 
 ### New Features
