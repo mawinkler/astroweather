@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.85.0](https://github.com/mawinkler/astroweather/compare/v0.84.0...v0.85.0) (2026-12-28)
 
 ### Bug Fixes
 
