@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### New Features
+
+- **Actual sunrise and sunset** (`sensor.py`, `weather.py`, `translations/`, [pyastroweatherio#6](https://github.com/mawinkler/pyastroweatherio/pull/6), thanks @jan-tdy): New sensors *Sun Next Sunrise* and *Sun Next Sunset* with the time the Sun actually rises and sets, as shown by the USNO, Stellarium or Cartes du Ciel (standard refraction plus the Sun's radius, horizon −0°50'). The weather entity has the new attributes `sun_next_sunrise` and `sun_next_sunset`. The existing *Sun Next Rising* and *Sun Next Setting* sensors and attributes do not change: they still show the start and end of civil twilight (Sun 6° below the horizon), which lies about 25 minutes before sunrise and after sunset near the equator and 40 to 50 minutes in Central Europe.
+
+### Bug Fixes
+
+- **Deep sky darkness with the Moon up at dusk** ([pyastroweatherio#7](https://github.com/mawinkler/pyastroweatherio/issues/7), [pyastroweatherio#8](https://github.com/mawinkler/pyastroweatherio/pull/8), thanks @jmyoung for the report and @kekke-9NC for the fix): A Moon that was already up at astronomical dusk and set during the night counted as "down all night", and a Moon that rose before dusk could count as "up all night". The *Deep Sky Darkness* sensors then showed far too much darkness, e.g. almost 6 h instead of about 2.5 h, and the Moon sensors contradicted each other. pyastroweatherio now checks where the Moon is at dusk and whether it rises or sets before dawn. The values also no longer change when the data is updated during the night.
+
 ## [0.85.0](https://github.com/mawinkler/astroweather/compare/v0.84.0...v0.85.0) (2026-12-28)
 
 ### Bug Fixes
