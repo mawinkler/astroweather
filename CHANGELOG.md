@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### A whole new AstroWeather Card
+
+Together with this release comes the biggest update of the [AstroWeather Card](https://github.com/mawinkler/astroweather-card) so far. Its new layout shows at a glance whether tonight is worth setting up the telescope:
+
+- **Your night on one bar**: From now over the next 24 or 48 hours, the sky goes from day through civil, nautical and astronomical twilight into night and back. On top of it you see when the Moon is up, the imaging window, when dew is coming, how cloudy each hour is, and the high, medium and low clouds in three rows below.
+- **The essentials first**: The condition as a ring, and tiles for the values you care most about, by default cloudless, seeing, transparency and wind. You choose which.
+- **Deep sky forecast in color**: One cell per hour for tonight and tomorrow night, from bad to excellent.
+- **The Moon as it is**: A drawing of its current phase, waxing or waning, with the next new moon, full moon and dark night.
+- **A calmer chart**: Twilight, Moon and the current time in the background, larger labels, one tooltip with all values of an hour, and a condition line colored from bad to excellent.
+- It uses the new sunrise and sunset of this release, and shows units as Home Assistant sends them, e.g. wind in km/h.
+
+Prefer the familiar look? `layout: classic` brings it back, unchanged.
+
 ### New Features
 
 - **Actual sunrise and sunset** (`sensor.py`, `weather.py`, `translations/`, [pyastroweatherio#6](https://github.com/mawinkler/pyastroweatherio/pull/6), thanks @jan-tdy): New sensors *Sun Next Sunrise* and *Sun Next Sunset* with the time the Sun actually rises and sets, as shown by the USNO, Stellarium or Cartes du Ciel (standard refraction plus the Sun's radius, horizon −0°50'). The weather entity has the new attributes `sun_next_sunrise` and `sun_next_sunset`. The existing *Sun Next Rising* and *Sun Next Setting* sensors and attributes do not change: they still show the start and end of civil twilight (Sun 6° below the horizon), which lies about 25 minutes before sunrise and after sunset near the equator and 40 to 50 minutes in Central Europe.
