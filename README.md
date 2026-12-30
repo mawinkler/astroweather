@@ -6,7 +6,8 @@
 
 This is a *Custom Integration* for [Home Assistant](https://www.home-assistant.io/) 2023.9+. It uses the forecast data from [Met.no](https://api.met.no/weatherapi/locationforecast/2.0/documentation) and [Open-Meteo](https://open-meteo.com/en/docs) to generate sensor data for an astronomical condiditions forecast in Home Assistant.
 
-![alt text](images/lovelace.png "Live")
+<img src="images/lovelace.png" alt="AstroWeather Card" width="400"/>
+<img src="images/lovelace-chart.png" alt="AstroWeather Card chart" width="400"/>
 
 There is currently support for the following entity types within Home Assistant:
 
@@ -18,8 +19,6 @@ There is also a custom weather card available [here](https://github.com/mawinkle
 
 > ***Other Peojects by me***:
 > 
-> [AstroLive](https://github.com/mawinkler/astrolive) - Monitor your observatory from within Home Assistant.
->
 > [UpTonight](https://github.com/mawinkler/uptonight) - Calculate the best astro photography targets (deep sky objects, planets, and comets) for the night at a given location.
 
 ## Table of Content<!-- omit in toc -->
