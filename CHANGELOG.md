@@ -1,16 +1,16 @@
 # Changelog
 
-## Unreleased
+## [0.86.0](https://github.com/mawinkler/astroweather/compare/v0.85.0...v0.86.0) (2026-12-30)
 
 ### A whole new AstroWeather Card
 
-Together with this release comes the biggest update of the [AstroWeather Card](https://github.com/mawinkler/astroweather-card) so far. Its new layout shows at a glance whether tonight is worth setting up the telescope:
+Together with this release comes the biggest update of the [AstroWeather Card](https://github.com/mawinkler/astroweather-card) so far, [version 0.86.0](https://github.com/mawinkler/astroweather-card/releases/tag/v0.86.0). Update it in HACS along with the integration. Its new layout shows at a glance whether tonight is worth setting up the telescope:
 
 - **Your night on one bar**: From now over the next 24 or 48 hours, the sky goes from day through civil, nautical and astronomical twilight into night and back. On top of it you see when the Moon is up, the imaging window, when dew is coming, how cloudy each hour is, and the high, medium and low clouds in three rows below.
 - **The essentials first**: The condition as a ring, and tiles for the values you care most about, by default cloudless, seeing, transparency and wind. You choose which.
 - **Deep sky forecast in color**: One cell per hour for tonight and tomorrow night, from bad to excellent.
 - **The Moon as it is**: A drawing of its current phase, waxing or waning, with the next new moon, full moon and dark night.
-- **A calmer chart**: Twilight, Moon and the current time in the background, larger labels, one tooltip with all values of an hour, and a condition line colored from bad to excellent.
+- **A calmer chart**: On the same time axis as the night bar, right below it, with twilight, Moon and the current time in the background, larger labels, one tooltip with all values of an hour, and a condition line colored from bad to excellent.
 - It uses the new sunrise and sunset of this release, and shows units as Home Assistant sends them, e.g. wind in km/h.
 
 Prefer the familiar look? `layout: classic` brings it back, unchanged.
@@ -22,6 +22,10 @@ Prefer the familiar look? `layout: classic` brings it back, unchanged.
 ### Bug Fixes
 
 - **Deep sky darkness with the Moon up at dusk** ([pyastroweatherio#7](https://github.com/mawinkler/pyastroweatherio/issues/7), [pyastroweatherio#8](https://github.com/mawinkler/pyastroweatherio/pull/8), thanks @jmyoung for the report and @kekke-9NC for the fix): A Moon that was already up at astronomical dusk and set during the night counted as "down all night", and a Moon that rose before dusk could count as "up all night". The *Deep Sky Darkness* sensors then showed far too much darkness, e.g. almost 6 h instead of about 2.5 h, and the Moon sensors contradicted each other. pyastroweatherio now checks where the Moon is at dusk and whether it rises or sets before dawn. The values also no longer change when the data is updated during the night.
+
+### Other Changes
+
+- Requires pyastroweatherio 0.83.0.
 
 ## [0.85.0](https://github.com/mawinkler/astroweather/compare/v0.84.0...v0.85.0) (2026-12-28)
 
