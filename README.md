@@ -31,6 +31,7 @@ There is also a custom weather card available [here](https://github.com/mawinkle
   - [Configuration](#configuration)
   - [Refreshing manually](#refreshing-manually)
   - [Imaging window and dew risk](#imaging-window-and-dew-risk)
+  - [Sunrise, sunset and twilight](#sunrise-sunset-and-twilight)
   - [Lovelace](#lovelace)
 - [UpTonight (optional)](#uptonight-optional)
 
@@ -148,11 +149,22 @@ automation:
           entity_id: switch.camera_cooler
 ```
 
+### Sunrise, sunset and twilight
+
+| Entity | Meaning |
+| --- | --- |
+| `sensor.<name>_sun_next_sunset` / `_sun_next_sunrise` | Actual sunset and sunrise, when the upper limb of the Sun touches the horizon |
+| `sensor.<name>_sun_next_setting` / `_sun_next_rising` | End and start of civil twilight (Sun 6° below the horizon) |
+| `sensor.<name>_sun_next_setting_nautical` / `_sun_next_rising_nautical` | End and start of nautical twilight (12°) |
+| `sensor.<name>_sun_next_setting_astronomical` / `_sun_next_rising_astronomical` | End and start of astronomical twilight (18°), the astronomical night lies in between |
+
+> `sun_next_setting` and `sun_next_rising` are the civil twilight, not the sunset and sunrise. Near the equator they are about 25 minutes, in Central Europe 40 to 50 minutes away from the actual sunset and sunrise.
+
 ### Lovelace
 
-There is a custom weather card available [here](https://github.com/mawinkler/astroweather-card).
+There is a custom weather card available [here](https://github.com/mawinkler/astroweather-card), as seen in the screenshot above. It shows the coming night on one bar with the twilight, the Moon, the imaging window, the dew risk and the clouds, the deep sky forecast for tonight and tomorrow as colored cells, the Moon phase and an hourly chart. The card has a config editor, and `layout: classic` keeps the look of earlier versions.
 
-It contains some of the sensor values as additional state attributes for use in the custome Lovelace card.
+The weather entity contains some of the sensor values as additional state attributes for use in the custom Lovelace card.
 
 ## UpTonight (optional)
 
