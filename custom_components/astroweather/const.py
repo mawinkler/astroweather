@@ -88,6 +88,12 @@ ATTR_WEATHER_TRANSPARENCY = "transparency"
 ATTR_WEATHER_TRANSPARENCY_PERCENTAGE = "transparency_percentage"
 ATTR_WEATHER_LIFTED_INDEX = "lifted_index"
 ATTR_WEATHER_WIND = "calm_percentage"
+# Core weather state attribute keys. HA 2027.1 deprecates importing the ATTR_WEATHER_*
+# constants (removal in 2028.2); the WeatherEntityStateAttribute enum does not exist on
+# older releases, so keep the plain keys here.
+ATTR_WEATHER_HUMIDITY = "humidity"
+ATTR_WEATHER_WIND_BEARING = "wind_bearing"
+ATTR_WEATHER_WIND_SPEED = "wind_speed"
 ATTR_WEATHER_CONDITION = "condition_percentage"
 ATTR_WEATHER_CONDITION_PLAIN = "condition_plain"
 ATTR_WEATHER_PRECIPITATION_AMOUNT = "precipitation_amount"
